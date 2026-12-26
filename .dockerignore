@@ -1,0 +1,12 @@
+node_modules
+.tooling
+.npm-cache
+.qa
+.git
+.gitignore
+*.log
+docs
+scripts
+src
+public
+*.docx

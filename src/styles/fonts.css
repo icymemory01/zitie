@@ -1,0 +1,96 @@
+/* Self-hosted, subsetted open-source faces. See public/licenses. */
+@font-face {
+  font-family: 'JZ-Serif';
+  src: url('../assets/fonts/jianzi-serif-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-Serif';
+  src: url('../assets/fonts/jianzi-serif-semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-LXGWWenKai';
+  src: url('../assets/fonts/lxgw-wenkai.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-MaShanZheng';
+  src: url('../assets/fonts/ma-shan-zheng.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-LongCang';
+  src: url('../assets/fonts/long-cang.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-ZhiMangXing';
+  src: url('../assets/fonts/zhi-mang-xing.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-LiuJianMaoCao';
+  src: url('../assets/fonts/liu-jian-mao-cao.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-ZCOOLXiaoWei';
+  src: url('../assets/fonts/zcool-xiaowei.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-NotoSerifSC';
+  src: url('../assets/fonts/noto-serif-sc.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-ZCOOLQingKe';
+  src: url('../assets/fonts/zcool-qingke-huangyou.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-ZCOOLKuaiLe';
+  src: url('../assets/fonts/zcool-kuaile.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JZ-NotoSansSC';
+  src: url('../assets/fonts/noto-sans-sc.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

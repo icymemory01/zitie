@@ -1,0 +1,28 @@
+:root {
+  --paper: #f3eee2;
+  --paper-deep: #e9e1d1;
+  --paper-warm: #ede5d6;
+  --sheet: #fcf8ef;
+  --sheet-soft: #f8f2e6;
+  --ink: #1e1c17;
+  --ink-soft: #5f594d;
+  --ink-faint: #766c5b;
+  --ink-ghost: #a99e8a;
+  --cinnabar: #ad3a2d;
+  --cinnabar-deep: #842a21;
+  --cinnabar-soft: #cf7a6e;
+  --moss: #4f5f49;
+  --moss-deep: #3d4a39;
+  --gold: #b18d52;
+  --line: rgba(40, 33, 21, 0.13);
+  --line-strong: rgba(40, 33, 21, 0.26);
+  --white: #fffdf8;
+  --font-serif: 'JZ-Serif', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-latin: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --shadow-card: 0 26px 58px -42px rgba(32, 25, 15, 0.5), 0 2px 5px rgba(32, 25, 15, 0.03);
+  --shadow-float: 0 22px 48px -26px rgba(32, 25, 15, 0.44);
+  --radius: 5px;
+  --header-height: 68px;
+  --page-gutter: 30px;
+}

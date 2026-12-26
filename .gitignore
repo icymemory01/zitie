@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.tooling
+.npm-cache
+.qa
+*.local
+*.log
+_doc_extract.txt
+_fontcheck.txt
+.DS_Store
+Thumbs.db
