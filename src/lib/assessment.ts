@@ -1,9 +1,9 @@
-export const SHAPE_COMPLETE_THRESHOLD = 80;
+export const SHAPE_COMPLETE_THRESHOLD = 85;
 
 export interface UnitAssessmentInput {
   /** The live score for what has been written so far, or null if not scored. */
   baseScore: number | null;
-  /** Reference-skeleton ink covered by the learner's ink, 0–100. */
+  /** Shape-completion score: skeleton coverage × ink-length ratio, 0–100. */
   shapeCompleteness: number;
   /** Whether the learner has put at least one stroke in the cell. */
   hasStrokes: boolean;
@@ -12,7 +12,7 @@ export interface UnitAssessmentInput {
 export interface UnitAssessment {
   baseScore: number | null;
   finalScore: number | null;
-  /** Reference-skeleton ink covered by the learner's ink, 0–100. */
+  /** Shape-completion score: skeleton coverage × ink-length ratio, 0–100. */
   shapeCompleteness: number;
   started: boolean;
   complete: boolean;
@@ -33,12 +33,12 @@ function clampRatio(value: number): number {
 }
 
 /**
- * Build the final-report view of one character. Completion is decided by how
- * much of the target glyph's skeleton the ink covers (shape completeness), not
- * by the number of strokes. A finished character keeps its live score; an
- * unfinished one is discounted by `0.7 + 0.3 × shapeCoverage`; an unwritten
- * character contributes nothing and is not treated as zero — it is simply not
- * counted in the page average.
+ * Build the final-report view of one character. Completion is decided by the
+ * shape-completion score (skeleton coverage × ink-length ratio), not by the
+ * number of strokes. A finished character keeps its live score; an unfinished
+ * one is discounted by `0.7 + 0.3 × shapeCompleteness`; an unwritten character
+ * contributes nothing and is not treated as zero — it is simply not counted in
+ * the page average.
  */
 export function assessUnit(input: UnitAssessmentInput): UnitAssessment {
   const { baseScore, shapeCompleteness, hasStrokes } = input;

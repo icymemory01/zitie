@@ -18,11 +18,11 @@ describe('final handwriting assessment', () => {
   });
 
   it('keeps a shape-complete character score unchanged regardless of stroke count', () => {
-    const unit = assessUnit({ baseScore: 80, shapeCompleteness: 80, hasStrokes: true });
+    const unit = assessUnit({ baseScore: 80, shapeCompleteness: 85, hasStrokes: true });
     expect(unit.complete).toBe(true);
     expect(unit.factor).toBe(1);
     expect(unit.finalScore).toBe(80);
-    expect(assessUnit({ baseScore: 80, shapeCompleteness: 79, hasStrokes: true }).complete).toBe(false);
+    expect(assessUnit({ baseScore: 80, shapeCompleteness: 84, hasStrokes: true }).complete).toBe(false);
   });
 
   it('averages the started cells and reports completion counts', () => {

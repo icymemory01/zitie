@@ -92,7 +92,7 @@ export interface ScoreResult {
   centering: number;
   size: number;
   stability: number;
-  /** Coverage of the target skeleton by the learner's ink (0–100). */
+  /** Shape-completion score (skeleton coverage × ink-length ratio, 0–100). */
   shapeCompleteness: number;
   tips: ScoreTip[];
   level: string;

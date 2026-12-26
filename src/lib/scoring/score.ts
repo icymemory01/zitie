@@ -265,7 +265,6 @@ export async function computeScore(
   const completeness = 100 * match.completeness;
   const order = 100 * match.order;
   const referenceStrokeMask = rasterizeNormalizedStrokes(normalisedReference);
-  const shapeCompleteness = 100 * tolerantCoverage(referenceStrokeMask, userMask, 6);
   const referenceInkLength = normalisedReference.reduce(
     (sum, points) => sum + pathLength(points),
     0,
@@ -275,6 +274,12 @@ export async function computeScore(
     referenceInkLength > 0 && Number.isFinite(userInkLength)
       ? userInkLength / referenceInkLength
       : undefined;
+  // Completion is shape-based, not stroke-count-based. The skeleton is given a
+  // generous 18px tolerance so a learner's own proportions are accepted, then
+  // multiplied by the ink-length ratio so a missing inner stroke cannot hide
+  // behind the tolerance (e.g. 山 without its bottom stroke).
+  const shapeCoverage = tolerantCoverage(referenceStrokeMask, userMask, 18);
+  const shapeCompleteness = 100 * Math.min(1, shapeCoverage * (inkRatio ?? 1));
 
   const rawMask = rasterizeRawStrokes(strokes);
   const centroid = rawCentroid(rawMask);
