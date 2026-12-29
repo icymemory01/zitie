@@ -334,6 +334,7 @@ export async function computeScore(
     referenceCount: match.referenceCount,
     structure: metrics.structure,
     completeness: match.completeness,
+    order: metrics.order,
     inkRatio,
   });
   const total = Math.round(weightedTotal(metrics));

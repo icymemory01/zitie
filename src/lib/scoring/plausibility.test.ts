@@ -70,4 +70,28 @@ describe('overall character-shape check', () => {
       }).reason,
     ).toContain('笔画数明显多于范字');
   });
+
+  it('flags a well-matched glyph written in a clearly reversed stroke order', () => {
+    const reversed = assessCharacterShape({
+      userCount: 4,
+      referenceCount: 4,
+      structure: 80,
+      completeness: 0.95,
+      order: 25,
+      inkRatio: 1,
+    });
+    expect(reversed.needsRewrite).toBe(true);
+    expect(reversed.reason).toContain('笔顺');
+
+    expect(
+      assessCharacterShape({
+        userCount: 4,
+        referenceCount: 4,
+        structure: 80,
+        completeness: 0.95,
+        order: 100,
+        inkRatio: 1,
+      }).needsRewrite,
+    ).toBe(false);
+  });
 });

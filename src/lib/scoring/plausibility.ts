@@ -12,6 +12,8 @@ export interface CharacterShapeCheckInput {
   structure: number;
   /** Stroke completeness, 0–1 (the raw match fraction used by computeScore). */
   completeness: number;
+  /** Standard stroke-order agreement, 0–100 (defaults to 100 for old callers). */
+  order?: number;
   /**
    * Total normalised ink path length divided by the reference's total median
    * length. A dense scribble has far more ink than the character needs even if
@@ -61,10 +63,12 @@ export function measureInkRatio(char: string, strokes: Stroke[]): number | null 
  * - clearly more strokes than the standard character;
  * - far more ink than a character needs (back-and-forth scribbling);
  * - enough strokes written, yet both contour overlap and stroke matching are
- *   very poor.
+ *   very poor;
+ * - a recognisable, nearly complete glyph whose strokes are clearly written in
+ *   the wrong order.
  */
 export function assessCharacterShape(input: CharacterShapeCheckInput): CharacterShapeCheck {
-  const { userCount, referenceCount, structure, completeness, inkRatio } = input;
+  const { userCount, referenceCount, structure, completeness, order = 100, inkRatio } = input;
   if (userCount <= 0 || referenceCount <= 0) return { needsRewrite: false };
 
   if (userCount > referenceCount + 2) {
@@ -83,11 +87,20 @@ export function assessCharacterShape(input: CharacterShapeCheckInput): Character
     inkRatio > 2.2 &&
     (completeness < 0.55 || structure < 45);
   const denseShort = inkRatio !== undefined && userCount <= 2 && inkRatio > 2.8;
+  const majorOrderInversion =
+    userCount >= enoughToJudge && completeness >= 0.75 && order <= 50;
 
   if (overInk || denseShort) {
     return {
       needsRewrite: true,
       reason: '笔画反复涂画、墨迹明显多于范字，看起来不太像这个字，建议重写。',
+    };
+  }
+
+  if (majorOrderInversion) {
+    return {
+      needsRewrite: true,
+      reason: '字形基本写出来了，但前后笔顺与范字差异较大，建议按笔顺重写。',
     };
   }
 
@@ -114,6 +127,7 @@ export function attemptNeedsRewrite(
     referenceCount: getStandardStrokeCount(attempt.char),
     structure: attempt.score.structure,
     completeness: attempt.score.completeness / 100,
+    order: attempt.score.order,
     inkRatio: measureInkRatio(attempt.char, attempt.strokes) ?? undefined,
   });
   return shapeCheck.needsRewrite || Boolean(attempt.score.needsRewrite);

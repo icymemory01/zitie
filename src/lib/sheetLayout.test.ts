@@ -3,6 +3,7 @@ import {
   clampSheetPosition,
   defaultSheetPositions,
   loadSheetPositions,
+  quickSheetPositions,
   SHEET_CELL_MAX_PCT,
   SHEET_CELL_MIN_PCT,
   SHEET_CELL_WIDTH_PCT,
@@ -30,6 +31,25 @@ describe('sheet cell layout', () => {
     expect(small.size).toBe(SHEET_CELL_MIN_PCT);
     expect(small.x).toBe(50);
     expect(small.y).toBe(50);
+  });
+
+  it('packs a page into a centred grid and shrinks when the paper cannot fit', () => {
+    const five = quickSheetPositions(5, SHEET_CELL_WIDTH_PCT);
+    expect(five).toHaveLength(5);
+    expect(five[0].size).toBe(SHEET_CELL_WIDTH_PCT);
+    // Incomplete last row of two is centred; rows are vertically balanced.
+    expect(five[3].x).toBeCloseTo(34, 5);
+    expect(five[4].x).toBeCloseTo(66, 5);
+    expect(five[0].y).toBeCloseTo(five[1].y, 5);
+
+    const ten = quickSheetPositions(10, SHEET_CELL_WIDTH_PCT);
+    expect(ten).toHaveLength(10);
+    expect(ten[9].x).toBeCloseTo(50, 5);
+    expect(ten[9].y).toBeGreaterThan(ten[0].y);
+
+    const large = quickSheetPositions(10, SHEET_CELL_MAX_PCT);
+    expect(large[0].size).toBeLessThan(SHEET_CELL_MAX_PCT);
+    expect(large.every((position) => position.x > 0 && position.x < 100)).toBe(true);
   });
 
   it('migrates old layouts without a size field', () => {

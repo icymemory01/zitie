@@ -40,6 +40,7 @@ import {
   clampSheetPosition,
   defaultSheetPositions,
   loadSheetPositions,
+  quickSheetPositions,
   resetSheetLayout,
   saveSheetPositions,
   SHEET_CELL_MAX_PCT,
@@ -364,6 +365,28 @@ export default function SheetPage() {
     notify('已恢复默认排版。', 'default');
   }
 
+  function handleQuickLayout(): void {
+    if (!pageActive || writing) return;
+    const pageIndexes = pageItems.map((item) => item.lessonIndex);
+    const sizes = pageIndexes
+      .map((index) => positionsRef.current[index]?.size)
+      .filter((size): size is number => typeof size === 'number' && Number.isFinite(size));
+    const preferredSize = sizes.length
+      ? sizes.reduce((sum, size) => sum + size, 0) / sizes.length
+      : SHEET_CELL_WIDTH_PCT;
+    const quick = quickSheetPositions(pageItems.length, preferredSize);
+    const byLessonIndex = new Map(pageIndexes.map((index, slot) => [index, quick[slot]]));
+    const next = positionsRef.current.map(
+      (position, index) => byLessonIndex.get(index) ?? position,
+    );
+    positionsRef.current = next;
+    setPositions(next);
+    saveSheetPositions(layoutKey, next);
+    dragRef.current = null;
+    setDraggingIndex(null);
+    notify(`已快速排版本页 ${pageItems.length} 个字格。`, 'default');
+  }
+
   function handleCellPointerDown(event: ReactPointerEvent<HTMLDivElement>, index: number): void {
     if (writing) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -610,6 +633,17 @@ export default function SheetPage() {
                   title="不记录本页进度，重新选择这一页的字"
                 >
                   重选本页
+                </button>
+              )}
+              {!writing && (
+                <button
+                  type="button"
+                  className="sheet-reselect"
+                  data-testid="sheet-quick-layout"
+                  onClick={handleQuickLayout}
+                  title="把本页字格按居中网格快速排好，未选字格不动"
+                >
+                  快速排版
                 </button>
               )}
           <span className={`sheet-current${activeNeedsRewrite ? ' is-warning' : ''}`}>

@@ -73,6 +73,60 @@ export function clampSheetPosition(position: SheetPosition): SheetPosition {
   });
 }
 
+/**
+ * Arrange a page's characters into a compact centred grid. Existing cell
+ * sizes are preserved as far as possible (the page average is used), but the
+ * grid shrinks if the paper cannot hold that size without overlap. Incomplete
+ * last rows are centred instead of being left-aligned.
+ */
+export function quickSheetPositions(
+  count: number,
+  preferredSize: number = SHEET_CELL_WIDTH_PCT,
+): SheetPosition[] {
+  const amount = Math.min(Math.max(Math.floor(count), 0), SHEET_MAX_CELLS);
+  if (amount === 0) return [];
+  const cols = amount === 1 ? 1 : amount === 2 || amount === 4 ? 2 : 3;
+  const rows = Math.ceil(amount / cols);
+  const marginX = 4;
+  const marginY = 2.5;
+  const gapX = 5;
+  const gapY = 5;
+  const maxSizeX = (100 - 2 * marginX - (cols - 1) * gapX) / cols;
+  const maxSizeY =
+    (100 - 2 * marginY - (rows - 1) * gapY) /
+    (rows * SHEET_RATIO_WIDTH_OVER_HEIGHT);
+  const maxFit = Math.max(
+    SHEET_CELL_MIN_PCT,
+    Math.min(SHEET_CELL_MAX_PCT, maxSizeX, maxSizeY),
+  );
+  const safePreferred = Number.isFinite(preferredSize)
+    ? preferredSize
+    : SHEET_CELL_WIDTH_PCT;
+  const size = Math.min(maxFit, Math.max(SHEET_CELL_MIN_PCT, safePreferred));
+  const cellHeight = size * SHEET_RATIO_WIDTH_OVER_HEIGHT;
+  const gridHeight = rows * cellHeight + (rows - 1) * gapY;
+  const startY = (100 - gridHeight) / 2;
+  const positions: SheetPosition[] = [];
+
+  for (let index = 0; index < amount; index += 1) {
+    const row = Math.floor(index / cols);
+    const rowStart = row * cols;
+    const rowCount = Math.min(cols, amount - rowStart);
+    const rowWidth = rowCount * size + (rowCount - 1) * gapX;
+    const rowLeft = (100 - rowWidth) / 2;
+    const inRow = index - rowStart;
+    positions.push(
+      clampSheetPosition({
+        x: rowLeft + size / 2 + inRow * (size + gapX),
+        y: startY + cellHeight / 2 + row * (cellHeight + gapY),
+        size,
+      }),
+    );
+  }
+
+  return positions;
+}
+
 /** Default positions: 3 columns × 4 rows, with the tenth lesson cell centred. */
 export function defaultSheetPositions(count: number): SheetPosition[] {
   const positions: SheetPosition[] = [];
